@@ -8,6 +8,17 @@
 
 ---
 
+## 源码仓库
+
+| 平台 | 地址 |
+|---|---|
+| GitHub | https://github.com/luozhuang2008/qianfan-video-mcp |
+| Gitee | https://gitee.com/luozhuang/qianfan-video-mcp |
+
+两个仓库内容同步。国内访问 Gitee 更快，国外用 GitHub。
+
+---
+
 ## 它能做什么
 
 | Tool | 说明 |
@@ -112,11 +123,47 @@ A：server 会把千帆返回的 HTTP 状态码 + 响应体原文抛出来（前
 **Q：想用源码跑而不是 npx？**
 A：
 ```bash
-git clone <仓库地址>
+# 国内用 Gitee，国外用 GitHub，二选一
+git clone https://gitee.com/luozhuang/qianfan-video-mcp.git
+# 或 git clone https://github.com/luozhuang2008/qianfan-video-mcp.git
+
 cd qianfan-video-mcp
 npm install
 # 然后配置里 command 改成 node，args 指向 ./server.mjs 的绝对路径
 ```
+
+---
+
+## 开发者：本地开发与发版
+
+如果你想改代码、提 PR、或者自己发新版本：
+
+```bash
+# 1. 拉源码（任选一个远程）
+git clone https://gitee.com/luozhuang/qianfan-video-mcp.git
+cd qianfan-video-mcp
+npm install
+
+# 2. 改完代码，本地验证（模拟 MCP 握手）
+node server.mjs          # 会打印 "[qianfan-video-mcp] 已启动" 即正常
+
+# 3. 提交（用 Conventional Commits）
+git add .
+git commit -m "feat: 你的改动说明"
+
+# 4. 同步到两个远程（GitHub + Gitee）
+git push origin master     # GitHub
+git push gitee master      # Gitee
+
+# 5. 发 npm 新版本（改了代码才需要）
+npm version patch           # 0.1.0 → 0.1.1（patch/minor/major 按需）
+npm publish --access public --otp=手机上的6位验证码
+```
+
+**发版前检查清单**：
+- [ ] `README.md` 里的 tool 列表、参数说明是否同步更新
+- [ ] `package.json` 的 `version` 已 bump
+- [ ] 没有把真实 `QIANFAN_API_KEY` 写进代码（`.gitignore` 已排除 `.env*`）
 
 ---
 
