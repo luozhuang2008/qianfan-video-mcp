@@ -1,5 +1,5 @@
 {
-  "name": "@your-scope/qianfan-video-mcp",
+  "name": "@luozhuang/qianfan-video-mcp",
   "version": "0.1.0",
   "description": "MCP server for Baidu Qianfan Qianfan-Video-Fire2.1 (S2.6) video generation",
   "type": "module",
