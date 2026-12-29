@@ -1,0 +1,37 @@
+{
+  "name": "@your-scope/qianfan-video-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Baidu Qianfan Qianfan-Video-Fire2.1 (S2.6) video generation",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "qianfan-video-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "qianfan",
+    "baidu",
+    "video",
+    "seedance",
+    "fire",
+    "S2.6"
+  ],
+  "license": "ISC",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
